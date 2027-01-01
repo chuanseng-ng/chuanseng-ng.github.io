@@ -15,7 +15,7 @@
   --ink: #15242c;
   --muted: #55666f;
   --wire: #1d5fa6;
-  --signal: #b07a00;
+  --signal: #835900;
   --rule: #c3cdca;
   --display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
   --body: "IBM Plex Sans", system-ui, sans-serif;
@@ -48,6 +48,9 @@ a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; }
 p { margin: 0; max-width: 40rem; }
 .repo { font-family: var(--mono); font-weight: 500; font-size: 0.95em; }
+
+.skip { position: absolute; left: -999rem; padding: 0.5rem 1rem; background: var(--ink); color: var(--paper); }
+.skip:focus { left: 1rem; top: 1rem; z-index: 1; }
 
 /* header */
 .top { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; }
@@ -99,6 +102,7 @@ p { margin: 0; max-width: 40rem; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="page">
 
 <header class="top">
@@ -111,7 +115,7 @@ p { margin: 0; max-width: 40rem; }
   </nav>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
   <h1>Digital design, and open tools for AI-assisted chip design</h1>
   <p>I'm a digital HDL designer in Singapore. I maintain <a href="https://github.com/hdl-tools">hdl-tools</a>, a set of open-source tools that help engineers and AI assistants write, change and understand RTL.</p>
