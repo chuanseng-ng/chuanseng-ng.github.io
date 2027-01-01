@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chris Ng Chuan Seng: digital design and open HDL tools</title>
 <meta name="description" content="Digital HDL designer in Singapore. Maintainer of hdl-tools, open-source tooling for AI-assisted chip design.">
+<link rel="canonical" href="https://chuanseng-ng.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310191e'/%3E%3Cpath d='M3 9h26M16 9v8' stroke='%236fb0f0' stroke-width='3'/%3E%3Cpath d='M8 17h16v9H8z' fill='none' stroke='%23e3eae8' stroke-width='3'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chuanseng-ng.github.io/">
+<meta property="og:title" content="Chris Ng Chuan Seng: digital design and open HDL tools">
+<meta property="og:description" content="Digital HDL designer in Singapore. Maintainer of hdl-tools, open-source tooling for AI-assisted chip design.">
+<meta property="og:image" content="https://chuanseng-ng.github.io/img/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -46,41 +53,47 @@ a { color: var(--wire); text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; }
-p { margin: 0; max-width: 40rem; }
+p { margin: 0; max-width: 36rem; text-wrap: pretty; }
 .repo { font-family: var(--mono); font-weight: 500; font-size: 0.95em; }
 
 .skip { position: absolute; left: -999rem; padding: 0.5rem 1rem; background: var(--ink); color: var(--paper); }
 .skip:focus { left: 1rem; top: 1rem; z-index: 1; }
 
 /* header */
-.top { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; }
+.top { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .top a { color: var(--ink); }
+.top a, .contact a { display: inline-block; padding: 0.65rem 0; }
+.nobr { white-space: nowrap; }
+@media (max-width: 30rem) { .top nav { column-gap: 0.6rem; } }
+.name { font: 600 1.25rem/1.2 var(--display); }
 
 /* hero */
 .hero { padding: 4.5rem 0 3.5rem; }
 .hero h1 { font-size: clamp(2.6rem, 7vw, 4.75rem); letter-spacing: -0.015em; }
 .hero p { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; max-width: 34rem; }
 
-/* flow diagram: agents span the flow, tools tap the bus at their stage */
+/* flow diagram: digital agents drive the bus, tools tap it at their stage, analog is a separate flow */
 .flow { margin-top: 3.5rem; }
-.flow-caption { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
-.agents { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.hero .flow-caption { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; max-width: none; }
 .block { display: block; padding: 0.8rem 1rem; border: 1.5px solid var(--ink); background: var(--panel); color: var(--ink); text-decoration: none; }
 .block:hover { border-color: var(--wire); }
 .block span { display: block; }
 .block .does { font-size: 0.95rem; color: var(--muted); }
-.bus { position: relative; height: 2.5rem; }
-.bus::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px solid var(--wire); }
+.bus { position: relative; height: 3.25rem; }
+.bus::before { content: ""; position: absolute; left: 0; right: 0; top: 1rem; border-top: 3px solid var(--wire); }
+.bus::after { content: ""; position: absolute; left: 1.25rem; top: 0; height: 1rem; border-left: 3px solid var(--wire); }
 .taps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
 .taps li { position: relative; }
-.taps li::before { content: ""; position: absolute; left: 1.25rem; bottom: 100%; height: 1.25rem; border-left: 3px solid var(--wire); }
+.taps li::before { content: ""; position: absolute; left: 1.25rem; bottom: 100%; height: 2.25rem; border-left: 3px solid var(--wire); }
 .taps .block { height: 100%; }
+.taps .stage { position: absolute; left: 2rem; bottom: calc(100% + 0.25rem); color: var(--signal); font-size: 0.95rem; font-weight: 500; }
+.analog { margin-top: 1.5rem; }
 @media (max-width: 52rem) {
-  .agents { grid-template-columns: 1fr; }
   .bus { display: none; }
-  .taps { grid-template-columns: 1fr; margin-top: 0.75rem; padding-left: 1.5rem; border-left: 3px solid var(--wire); }
+  .taps { grid-template-columns: 1fr; padding: 0.75rem 0 0 1.5rem; border-left: 3px solid var(--wire); }
   .taps li::before { left: -1.5rem; bottom: auto; top: 50%; height: 0; width: 1.5rem; border-left: 0; border-top: 3px solid var(--wire); }
+  .taps .stage { left: auto; right: 1rem; bottom: auto; top: 0.8rem; }
 }
 
 /* sections */
@@ -88,9 +101,13 @@ p { margin: 0; max-width: 40rem; }
 .part > h2 { font-size: 2rem; padding-bottom: 0.75rem; border-bottom: 1.5px solid var(--ink); }
 .part > h2 + p { margin-top: 1rem; color: var(--muted); }
 .entry { display: grid; grid-template-columns: 17rem 1fr; gap: 0.5rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.entry:target { background: var(--panel); box-shadow: -1rem 0 var(--panel), 1rem 0 var(--panel); }
 .entry h3 { font-size: 1.2rem; }
 .entry h3 a { color: var(--ink); }
 .entry .meta { margin-top: 0.35rem; color: var(--muted); font-size: 0.9rem; }
+.try { margin-top: 0.75rem; }
+.try code { display: inline-block; max-width: 100%; padding: 0.3rem 0.6rem; border: 1px solid var(--rule); font: 400 0.9rem/1.5 var(--mono); }
+.shot { display: block; width: 100%; max-width: 44rem; height: auto; margin-top: 1.25rem; border: 1px solid var(--rule); }
 @media (max-width: 52rem) { .entry { grid-template-columns: 1fr; } }
 
 /* SoC block table */
@@ -98,7 +115,8 @@ p { margin: 0; max-width: 40rem; }
 .spec th, .spec td { text-align: left; vertical-align: top; padding: 0.5rem 1rem 0.5rem 0; border-top: 1px solid var(--rule); }
 .spec th { width: 9rem; font-weight: 500; color: var(--signal); }
 
-.contact { margin-top: 4rem; padding-top: 1.5rem; border-top: 1.5px solid var(--ink); display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+#about p { color: var(--ink); }
+.contact { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 0.5rem; }
 </style>
 </head>
 <body>
@@ -106,10 +124,11 @@ p { margin: 0; max-width: 40rem; }
 <div class="page">
 
 <header class="top">
-  <span>Chris Ng Chuan Seng</span>
+  <span class="name">Chris Ng Chuan Seng</span>
   <nav aria-label="Sections">
-    <a href="#tools">HDL tools</a>
+    <a href="#tools">Tools</a>
     <a href="#hardware">Hardware</a>
+    <a href="#about">About</a>
     <a href="#side">Side projects</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -117,71 +136,91 @@ p { margin: 0; max-width: 40rem; }
 
 <main id="main">
 <section class="hero">
-  <h1>Digital design, and open tools for AI-assisted chip design</h1>
-  <p>I'm a digital HDL designer in Singapore. I maintain <a href="https://github.com/hdl-tools">hdl-tools</a>, a set of open-source tools that help engineers and AI assistants write, change and understand RTL.</p>
+  <h1>Digital design, and open tools for <span class="nobr">AI-assisted</span> chip design</h1>
+  <p>I'm Chris Ng Chuan Seng, a digital HDL designer in Singapore. I maintain <a href="https://github.com/hdl-tools">hdl-tools</a>, a set of open-source tools that help engineers and AI assistants write, change and understand RTL. I'm also building <a href="#soc">a RISC-V and GPU-lite SoC</a> with Claude, to test how far AI-assisted hardware design can go.</p>
 
   <div class="flow">
-    <p class="flow-caption">Where each hdl-tools project sits in a design flow. Select a block to read about it.</p>
-    <div class="agents">
-      <a class="block" href="#digital-chip-design-agents"><span class="repo">digital-chip-design-agents</span><span class="does">Agents for the whole digital flow</span></a>
-      <a class="block" href="#analog-chip-design-agents"><span class="repo">analog-chip-design-agents</span><span class="does">Agents for analog, mixed-signal and RF</span></a>
-    </div>
+    <p class="flow-caption">Where each hdl-tools project sits in a digital design flow, with analog as a separate flow. Select a block to read about it.</p>
+    <a class="block" href="#digital-chip-design-agents"><span class="repo">digital-chip-design-agents</span><span class="does">Agents for the whole digital flow</span></a>
     <div class="bus" aria-hidden="true"></div>
     <ul class="taps">
-      <li><a class="block" href="#hdl-bag"><span class="repo">hdl-bag</span><span class="does">Generate bus RTL from a spec</span></a></li>
-      <li><a class="block" href="#hdl-vet"><span class="repo">hdl-vet</span><span class="does">Edit generated RTL safely</span></a></li>
-      <li><a class="block" href="#hdl-rtl-skill"><span class="repo">hdl-rtl-skill</span><span class="does">Review RTL for real bugs</span></a></li>
-      <li><a class="block" href="#hdl-kgraph"><span class="repo">hdl-kgraph</span><span class="does">Query the design as a graph</span></a></li>
-      <li><a class="block" href="#hdl-schemview"><span class="repo">hdl-schemview</span><span class="does">Inspect schematic and waves</span></a></li>
+      <li><a class="block" href="#hdl-bag"><span class="stage">Generate</span><span class="repo">hdl-bag</span><span class="does">Generate bus RTL from a spec</span></a></li>
+      <li><a class="block" href="#hdl-vet"><span class="stage">Edit</span><span class="repo">hdl-vet</span><span class="does">Edit generated RTL safely</span></a></li>
+      <li><a class="block" href="#hdl-rtl-skill"><span class="stage">Review</span><span class="repo">hdl-rtl-skill</span><span class="does">Review RTL for real bugs</span></a></li>
+      <li><a class="block" href="#hdl-kgraph"><span class="stage">Explore</span><span class="repo">hdl-kgraph</span><span class="does">Query the design as a graph</span></a></li>
+      <li><a class="block" href="#hdl-schemview"><span class="stage">Debug</span><span class="repo">hdl-schemview</span><span class="does">Inspect schematic and waves</span></a></li>
     </ul>
+    <a class="block analog" href="#analog-chip-design-agents"><span class="repo">analog-chip-design-agents</span><span class="does">Agents for analog, mixed-signal and RF</span></a>
   </div>
 </section>
 
 <section class="part" id="tools">
   <h2>HDL tools</h2>
-  <p>Open-source projects in the <a href="https://github.com/hdl-tools">hdl-tools</a> organization.</p>
+  <p>Open-source projects in the <a href="https://github.com/hdl-tools">hdl-tools</a> organization. New here? Start with <a href="#digital-chip-design-agents">digital-chip-design-agents</a>, the most starred.</p>
 
   <article class="entry" id="digital-chip-design-agents">
-    <div><h3><a class="repo" href="https://github.com/hdl-tools/digital-chip-design-agents">digital-chip-design-agents</a></h3><div class="meta">Python, MIT</div></div>
-    <p>A Claude Code marketplace plugin for the full digital chip design pipeline. It has 19 plugins across 17 design domains, from architecture, RTL and verification through synthesis, DFT, timing and physical design to firmware, FPGA prototyping and silicon validation. A pipeline orchestrator feeds failures back to the stage that can fix them.</p>
+    <div><h3><a class="repo" href="https://github.com/hdl-tools/digital-chip-design-agents">digital-chip-design-agents</a></h3><div class="meta">Python, MIT, 270+ GitHub stars</div></div>
+    <div>
+      <p>A Claude Code marketplace plugin for the full digital chip design pipeline. It has 19 plugins across 17 design domains, from architecture, RTL and verification through synthesis, DFT, timing and physical design to firmware, FPGA prototyping and silicon validation. A pipeline orchestrator feeds failures back to the stage that can fix them.</p>
+      <p class="try"><code>npx digital-chip-design-agents</code></p>
+    </div>
   </article>
 
   <article class="entry" id="analog-chip-design-agents">
     <div><h3><a class="repo" href="https://github.com/hdl-tools/analog-chip-design-agents">analog-chip-design-agents</a></h3><div class="meta">Python, MIT</div></div>
-    <p>The same architecture for the analog, mixed-signal and RF flow: 16 plugins across 14 design domains, covering both open-source and proprietary EDA tools.</p>
+    <div>
+      <p>The same architecture for the analog, mixed-signal and RF flow: 16 plugins across 14 design domains, covering both open-source and proprietary EDA tools.</p>
+      <p class="try"><code>npx analog-chip-design-agents</code></p>
+    </div>
   </article>
 
   <article class="entry" id="hdl-bag">
     <div><h3><a class="repo" href="https://github.com/hdl-tools/hdl-bag">hdl-bag</a></h3><div class="meta">Python, Apache-2.0</div></div>
-    <p>Bus Architecture Generator. It turns an Excel spec workbook into AMBA bus-fabric RTL (AXI4, AXI4-Lite, AHB-Lite, APB), together with lint, cocotb tests, formal jobs, a C header and memory-map documentation. Every output is generated deterministically from a version-controlled YAML spec.</p>
+    <div>
+      <p>Bus Architecture Generator. It converts an Excel spec workbook into a version-controlled YAML spec, then generates AMBA bus-fabric RTL (AXI4, AXI4-Lite, AHB-Lite, APB), together with lint, cocotb tests, formal jobs, a C header and memory-map documentation. The same YAML spec always gives the same output.</p>
+      <p class="try"><code>pip install hdl-bag</code></p>
+    </div>
   </article>
 
   <article class="entry" id="hdl-vet">
     <div><h3><a class="repo" href="https://github.com/hdl-tools/hdl-vet">hdl-vet</a></h3><div class="meta">Python, Apache-2.0, early version</div></div>
-    <p>Scripted, repeatable edits to generated SystemVerilog. The edits live in a short Python script, so they can be applied again each time the generator runs. A sign-off step compiles the edited design and refuses to write output if it shows a change no operation declared.</p>
+    <div>
+      <p>Scripted, repeatable edits to generated SystemVerilog. The edits live in a short Python script, so they can be applied again each time the generator runs. A sign-off step compiles the edited design and refuses to write output if it shows a change no operation declared.</p>
+      <p class="try"><code>pip install hdl-vet</code></p>
+    </div>
   </article>
 
   <article class="entry" id="hdl-rtl-skill">
     <div><h3><a class="repo" href="https://github.com/hdl-tools/hdl-rtl-skill">hdl-rtl-skill</a></h3><div class="meta">SystemVerilog, MIT</div></div>
-    <p>An AI skill set for RTL generation, review, sign-off and debug. It targets the bugs a linter passes but silicon does not: clock-domain crossings, resets, state machines, widths, signedness and protocol violations.</p>
+    <div>
+      <p>An AI skill set for RTL generation, review, sign-off and debug. It targets the bugs a linter passes but silicon does not: clock-domain crossings, resets, state machines, widths, signedness and protocol violations.</p>
+      <p class="try"><a href="https://github.com/hdl-tools/hdl-rtl-skill#install">Install instructions</a></p>
+    </div>
   </article>
 
   <article class="entry" id="hdl-kgraph">
-    <div><h3><a class="repo" href="https://github.com/hdl-tools/hdl-kgraph">hdl-kgraph</a></h3><div class="meta">Python, MIT</div></div>
-    <p>A knowledge graph for an HDL design. It parses SystemVerilog, Verilog and VHDL into a local SQLite graph of modules, instances, ports and signals, with hierarchy, connectivity and clock domains. Query it from the command line, from scripts, or from an AI assistant over MCP. Built to scale to very large designs.</p>
+    <div><h3><a class="repo" href="https://github.com/hdl-tools/hdl-kgraph">hdl-kgraph</a></h3><div class="meta">Python, MIT, stable</div></div>
+    <div>
+      <p>A knowledge graph for an HDL design. It parses SystemVerilog, Verilog and VHDL into a local SQLite graph of modules, instances, ports and signals, with hierarchy, connectivity and clock domains. Query it from the command line, from scripts, or from an AI assistant over MCP. Built to scale to very large designs.</p>
+      <p class="try"><code>pip install hdl-kgraph</code></p>
+    </div>
   </article>
 
   <article class="entry" id="hdl-schemview">
     <div><h3><a class="repo" href="https://github.com/hdl-tools/hdl-schemview">hdl-schemview</a></h3><div class="meta">Rust, MIT</div></div>
-    <p>An RTL-level cross-probe tool that keeps three views of a design in sync: SystemVerilog source, a generated schematic, and simulation waveforms (VCD, FST, GHW). Pick a signal in one view and jump to it in another.</p>
+    <div>
+      <p>An RTL-level cross-probe tool that keeps three views of a design in sync: SystemVerilog source, a generated schematic, and simulation waveforms (VCD, FST, GHW). Pick a signal in one view and jump to it in another.</p>
+      <p class="try"><a href="https://github.com/hdl-tools/hdl-schemview/releases/latest">Download the latest release</a></p>
+      <img class="shot" src="img/schemview.png" width="1600" height="1000" loading="lazy" alt="hdl-schemview desktop app: a bus valid signal highlighted in a memory module schematic, above a waveform of the same bus">
+    </div>
   </article>
 </section>
 
 <section class="part" id="hardware">
   <h2>Hardware projects</h2>
 
-  <article class="entry">
-    <div><h3><a class="repo" href="https://github.com/chuanseng-ng/claude_verilog_test">claude_verilog_test</a></h3><div class="meta">SystemVerilog and Python</div></div>
+  <article class="entry" id="soc">
+    <div><h3><a href="https://github.com/chuanseng-ng/claude_verilog_test">RV32I + GPU-lite SoC</a></h3><div class="meta"><span class="repo">claude_verilog_test</span>, SystemVerilog and Python</div></div>
     <div>
       <p>An RV32I RISC-V and GPU-lite SoC in SystemVerilog, built with Claude to test how far AI-assisted hardware design can go. The repository holds the RTL, reference models, tests and physical design flows down to GDS.</p>
       <table class="spec">
@@ -195,10 +234,15 @@ p { margin: 0; max-width: 40rem; }
   </article>
 
   <article class="entry">
-    <div><h3><a class="repo" href="https://github.com/chuanseng-ng/EE0040-Design-Automation-for-Camouflage-Circuits">Camouflage circuits</a></h3><div class="meta">Verilog and Python, NTU EEE final-year project, AY19/20</div></div>
+    <div><h3><a href="https://github.com/chuanseng-ng/EE0040-Design-Automation-for-Camouflage-Circuits">Camouflage circuits</a></h3><div class="meta">Verilog and Python, NTU EEE final-year project, AY19/20</div></div>
     <p>Design automation for logic gate camouflage, and analysis of attacks that try to recover the hidden logic.</p>
   </article>
 
+</section>
+
+<section class="part" id="about">
+  <h2>About</h2>
+  <p>Digital HDL designer in Singapore. I studied at NTU EEE, where my final-year project (AY19/20) was on logic gate camouflage. I work in SystemVerilog, Verilog, UVM and cocotb, with Python, TypeScript and Rust for tooling.</p>
 </section>
 
 <section class="part" id="side">
@@ -222,11 +266,15 @@ p { margin: 0; max-width: 40rem; }
 </section>
 </main>
 
-<footer class="contact" id="contact">
-  <a href="https://github.com/chuanseng-ng">GitHub</a>
-  <a href="https://github.com/hdl-tools">hdl-tools</a>
-  <a href="https://linkedin.com/in/csng95">LinkedIn</a>
-  <a href="mailto:cng043@e.ntu.edu.sg">Email</a>
+<footer class="part" id="contact">
+  <h2>Contact</h2>
+  <p>Questions about the tools, or about digital design work, are welcome.</p>
+  <div class="contact">
+    <a href="mailto:cng043@e.ntu.edu.sg">cng043@e.ntu.edu.sg</a>
+    <a href="https://linkedin.com/in/csng95">LinkedIn</a>
+    <a href="https://github.com/chuanseng-ng">GitHub</a>
+    <a href="https://github.com/hdl-tools">hdl-tools</a>
+  </div>
 </footer>
 
 </div>
